@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=change-this-secret
+    volumes:
+      # keeps reservations saved on your computer when the container restarts
+      - ./reservations.db:/app/reservations.db
