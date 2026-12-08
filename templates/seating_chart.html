@@ -1,0 +1,14 @@
+<table class="seating-chart">
+  <tr>
+    <th></th>
+    {% for c in range(1, 5) %}<th>Seat {{ c }}</th>{% endfor %}
+  </tr>
+  {% for row in chart %}
+  <tr>
+    <th>Row {{ loop.index }}</th>
+    {% for seat in row %}
+      <td class="{{ 'taken' if seat == 'X' else 'open' }}">{{ seat }}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
