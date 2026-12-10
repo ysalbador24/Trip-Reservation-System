@@ -75,6 +75,12 @@
 
     <h2>Reservation Information</h2>
 
+    {% if error %}
+        <p style="color: red; font-weight: bold;">
+            {{ error }}
+        </p>
+    {% endif %}
+
     <form method="POST" action="/reserve">
 
         <label for="first_name">First Name</label>
