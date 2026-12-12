@@ -1,112 +1,45 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Reserve a Seat</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        table {
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-
-        th, td {
-            border: 1px solid #ccc;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .open {
-            background-color: #d4edda;
-        }
-
-        .taken {
-            background-color: #f8d7da;
-        }
-
-        input, select {
-            padding: 8px;
-            margin: 5px 0 15px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        button {
-            padding: 12px 20px;
-            background-color: #333;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-
-        form {
-            max-width: 400px;
-        }
-    </style>
-</head>
-
-<body>
+{% extends 'base.html' %}
+{% block title %}Reserve a Seat | Trip Reservation System{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">RESERVATIONS</p>
     <h1>Reserve a Seat</h1>
+    <p class="muted">Pick an open seat and enter your name to get your e-ticket.</p>
+  </div>
+  <a class="back-link" href="/">&larr; Return to Main Menu</a>
+</div>
 
-    <a href="/">Return to Main Menu</a>
-
-    <h2>Seating Chart</h2>
-
-    <p>O = Available | X = Reserved</p>
-
+<div class="two-column">
+  <section class="panel">
+    <div class="section-heading">
+      <div><h2>Seating Chart</h2><p class="muted">O = Available &middot; X = Reserved</p></div>
+      <div class="legend"><span><i class="seat-dot available-dot"></i> Available</span><span><i class="seat-dot occupied-dot"></i> Reserved</span></div>
+    </div>
     {% include "seating_chart.html" %}
+    <p class="muted price-note">Seat 1: $100 &middot; Seat 2: $75 &middot; Seat 3: $50 &middot; Seat 4: $100</p>
+  </section>
 
-    <h2>Seat Prices</h2>
-
-    <p>
-        Seat 1: $100 |
-        Seat 2: $75 |
-        Seat 3: $50 |
-        Seat 4: $100
-    </p>
-
+  <section class="panel">
     <h2>Reservation Information</h2>
-
     {% if error %}
-        <p style="color: red; font-weight: bold;">
-            {{ error }}
-        </p>
+      <div class="alert alert-error" role="alert">{{ error }}</div>
     {% endif %}
-
-    <form method="POST" action="/reserve">
-
-        <label for="first_name">First Name</label>
-        <input type="text" id="first_name"
-               name="first_name" required>
-
-        <label for="last_name">Last Name</label>
-        <input type="text" id="last_name"
-               name="last_name" required>
-
-        <label for="seat_row">Seat Row</label>
-        <select id="seat_row" name="seat_row" required>
-            {% for row in range(1, 13) %}
-                <option value="{{ row }}">{{ row }}</option>
-            {% endfor %}
-        </select>
-
-        <label for="seat_column">Seat Column</label>
-        <select id="seat_column" name="seat_column" required>
-            {% for col in range(1, 5) %}
-                <option value="{{ col }}">{{ col }}</option>
-            {% endfor %}
-        </select>
-
-        <button type="submit">Reserve Seat</button>
-
+    <form method="POST" action="/reserve" class="login-form">
+      <label for="first_name">First Name</label>
+      <input type="text" id="first_name" name="first_name" required>
+      <label for="last_name">Last Name</label>
+      <input type="text" id="last_name" name="last_name" required>
+      <label for="seat_row">Seat Row</label>
+      <select id="seat_row" name="seat_row" required>
+        {% for row in range(1, 13) %}<option value="{{ row }}">{{ row }}</option>{% endfor %}
+      </select>
+      <label for="seat_column">Seat Column</label>
+      <select id="seat_column" name="seat_column" required>
+        {% for col in range(1, 5) %}<option value="{{ col }}">{{ col }}</option>{% endfor %}
+      </select>
+      <button class="button full-width" type="submit">Reserve Seat</button>
     </form>
-</body>
-</html>
+  </section>
+</div>
+{% endblock %}

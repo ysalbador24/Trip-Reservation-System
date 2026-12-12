@@ -1,33 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Main Menu - Hackathon Bus Reservations</title>
-  <style>
-    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f6f7fa; color: #1d2433; margin: 0; }
-    main { max-width: 640px; margin: 4rem auto; padding: 0 1.5rem; text-align: center; }
-    h1 { margin-bottom: .25rem; }
-    p.sub { color: #5b6475; margin-top: 0; }
-    .menu { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
-    .button { display: block; padding: .9rem 1.2rem; border-radius: 8px; border: 1px solid #1f5fbf;
-              background: #1f5fbf; color: #fff; text-decoration: none; font-size: 1.1rem; }
-    .button.secondary { background: #fff; color: #1f5fbf; }
-    .button.disabled { background: #e6e8ee; border-color: #d0d4dd; color: #7a8294; cursor: not-allowed; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Hackathon Bus Reservations</h1>
-    <p class="sub">Reserve your seat for the trip. Seats cost $50&ndash;$100.</p>
-    <nav class="menu" aria-label="Main menu">
-      <a class="button" href="/reserve">Reserve a Seat</a>
-      {% if admin_ready %}
-      <a class="button secondary" href="/admin/login">Administrator Login</a>
-      {% else %}
-      <span class="button disabled" aria-disabled="true">Administrator Login (coming soon)</span>
-      {% endif %}
-    </nav>
-  </main>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Main Menu | Trip Reservation System{% endblock %}
+{% block content %}
+<section class="welcome-card">
+  <p class="eyebrow">IT-4320 HACKATHON TRIP</p>
+  <h1>Hackathon Bus Reservations</h1>
+  <p class="muted">Reserve your seat for the trip. Seats cost $50&ndash;$100.</p>
+  <nav class="menu-actions" aria-label="Main menu">
+    <a class="button" href="/reserve">Reserve a Seat</a>
+    {% if admin_ready %}
+    <a class="button button-secondary" href="/admin/login">Administrator Login</a>
+    {% else %}
+    <span class="button button-disabled" aria-disabled="true">Administrator Login (coming soon)</span>
+    {% endif %}
+  </nav>
+</section>
+{% endblock %}
