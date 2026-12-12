@@ -1,4 +1,8 @@
-"""Trip Reservation System"""
+"""Trip Reservation System - Flask application and admin portal.
+
+The app uses the existing SQLAlchemy models and reservations.db supplied
+with the team project. Reservation seatRow/seatColumn values are 0-indexed.
+"""
 
 import os
 import secrets
@@ -26,6 +30,7 @@ def create_app(test_config=None):
 
     db.init_app(app)
 
+    # Professor-provided seat prices: columns A-D, repeated for 12 rows.
     def get_cost_matrix():
         return [[100, 75, 50, 100] for _ in range(12)]
 
@@ -55,7 +60,8 @@ def create_app(test_config=None):
             valid_password = False
             if admin:
                 stored_password = admin.password or ""
-                
+                # The supplied team database stores plain-text passwords.
+                # Also accept Werkzeug hashes if the team migrates credentials.
                 if stored_password.startswith(("scrypt:", "pbkdf2:")):
                     try:
                         valid_password = check_password_hash(stored_password, password)
@@ -134,6 +140,7 @@ def create_app(test_config=None):
         flash("You have been logged out.", "success")
         return redirect(url_for("home"))
 
+    # Make the pricing helper available to tests and future team routes.
     app.get_cost_matrix = get_cost_matrix
     return app
 
@@ -141,4 +148,5 @@ def create_app(test_config=None):
 app = create_app()
 
 if __name__ == "__main__":
+    # host=0.0.0.0 makes the app reachable from the Docker host.
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
