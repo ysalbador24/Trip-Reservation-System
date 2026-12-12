@@ -2,10 +2,24 @@
 from flask import Blueprint, render_template, request
 from models import db, Reservation
 from seating import build_seating_chart, get_cost_matrix
-from uuid import uuid4
 from sqlalchemy.exc import SQLAlchemyError
 
 reservations_bp = Blueprint("reservations", __name__)
+
+RESERVATION_KEY = "INFOTC4320"
+
+
+def generate_eticket(first_name):
+    """Alternate letters of the first name with INFOTC4320, then add the leftovers
+    (Alice -> AIlNiFcOeTC4320), matching the codes in reservations.db."""
+    name = "".join(first_name.split())
+    code = []
+    for i in range(max(len(name), len(RESERVATION_KEY))):
+        if i < len(name):
+            code.append(name[i])
+        if i < len(RESERVATION_KEY):
+            code.append(RESERVATION_KEY[i])
+    return "".join(code)
 
 
 @reservations_bp.route("/reserve", methods=["GET", "POST"])
@@ -32,7 +46,7 @@ def reserve():
                 error = "This seat is already reserved."
 
             else:
-                ticket = uuid4().hex.upper()
+                ticket = generate_eticket(first_name)
 
                 reservation = Reservation(
                     passengerName=f"{first_name} {last_name}",

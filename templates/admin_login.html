@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login | Trip Reservation System{% endblock %}
+{% block content %}
+<section class="login-card">
+  <p class="eyebrow">ADMINISTRATOR PORTAL</p>
+  <h1>Admin Login</h1>
+  <p class="muted">Sign in to view and manage bus reservations.</p>
+  <form method="post" class="login-form">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="button full-width" type="submit">Log in</button>
+  </form>
+  <a class="back-link" href="{{ url_for('home') }}">← Back to main menu</a>
+</section>
+{% endblock %}
