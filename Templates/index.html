@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Main Menu | Trip Reservation System{% endblock %}
+{% block content %}
+<section class="welcome-card">
+  <p class="eyebrow">HACKATHON TRIP</p>
+  <h1>Welcome to the Trip Reservation System</h1>
+  <p class="muted">Choose an option below to continue.</p>
+  <div class="menu-actions">
+    <a class="button" href="{{ url_for('admin_login') }}">Administrator Login</a>
+  </div>
+</section>
+{% endblock %}
